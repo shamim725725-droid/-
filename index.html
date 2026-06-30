@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <h1>💰 مدیریت هزینه‌ها</h1>
+
+        <button id="themeBtn">
+            🌙
+        </button>
+
+    </header>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>موجودی</h3>
+            <h2 id="balance">0 تومان</h2>
+        </div>
+
+        <div class="card income">
+            <h3>درآمد</h3>
+            <h2 id="income">0 تومان</h2>
+        </div>
+
+        <div class="card expense">
+            <h3>هزینه</h3>
+            <h2 id="expense">0 تومان</h2>
+        </div>
+
+    </section>
+
+    <section class="add-box">
+
+        <h2>ثبت تراکنش</h2>
+
+        <input
+            type="text"
+            id="title"
+            placeholder="عنوان">
+
+        <input
+            type="number"
+            id="amount"
+            placeholder="مبلغ">
+
+        <select id="category">
+
+            <option value="غذا">غذا</option>
+            <option value="حمل و نقل">حمل و نقل</option>
+            <option value="حقوق">حقوق</option>
+            <option value="خرید">خرید</option>
+            <option value="سرگرمی">سرگرمی</option>
+            <option value="قبوض">قبوض</option>
+
+        </select>
+
+        <select id="type">
+
+            <option value="income">درآمد</option>
+            <option value="expense">هزینه</option>
+
+        </select>
+
+        <button id="addBtn">
+            افزودن
+        </button>
+
+    </section>
+
+    <section class="filter">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="جستجو...">
+
+        <select id="filterCategory">
+
+            <option value="همه">همه دسته‌ها</option>
+
+            <option value="غذا">غذا</option>
+
+            <option value="حمل و نقل">حمل و نقل</option>
+
+            <option value="حقوق">حقوق</option>
+
+            <option value="خرید">خرید</option>
+
+            <option value="سرگرمی">سرگرمی</option>
+
+            <option value="قبوض">قبوض</option>
+
+        </select>
+
+    </section>
+
+    <section>
+
+        <ul id="transactionList">
+
+        </ul>
+
+    </section>
+
+    <section class="charts">
+
+        <canvas id="pieChart"></canvas>
+
+        <canvas id="barChart"></canvas>
+
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
